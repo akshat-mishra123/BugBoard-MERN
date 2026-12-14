@@ -259,12 +259,13 @@ Add screenshots of the following application pages:
 
 1. Dashboard – <img width="1918" height="1832" alt="Dashboard" src="https://github.com/user-attachments/assets/da6ae12d-1dbc-4b79-a4e0-288e46bfb51a" />
 
-2. All Issues – `docs/screenshots/issues.png`
-3. Create Issue – `docs/screenshots/create-issue.png`
-4. Issue Details and Comments – `docs/screenshots/issue-details.png`
-5. Mobile Responsive View – `docs/screenshots/mobile-view.png`
+2. All Issues – <img width="1918" height="1050" alt="issues" src="https://github.com/user-attachments/assets/02c23cf5-5b29-4b84-a249-ce7a99766a29" />
 
-Once the screenshots are added, display them here using Markdown:
+3. Create Issue – <img width="1918" height="932" alt="createIssues" src="https://github.com/user-attachments/assets/877e234c-c784-41c1-823e-68326e2e8cc2" />
+
+4. Issue Details and Comments – <img width="1159" height="688" alt="comments" src="https://github.com/user-attachments/assets/bc12ce2d-3cbd-4dd9-a422-8f24ea4fd230" />
+
+5. Mobile Responsive View – <img width="370" height="1417" alt="mview" src="https://github.com/user-attachments/assets/73da0030-8a10-4370-8eff-eb8dbc327849" />
 
 
 
