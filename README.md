@@ -257,7 +257,8 @@ Base URL: `http://localhost:5000/api`
 
 Add screenshots of the following application pages:
 
-1. Dashboard – `docs/screenshots/dashboard.png`
+1. Dashboard – <img width="1918" height="1832" alt="Dashboard" src="https://github.com/user-attachments/assets/da6ae12d-1dbc-4b79-a4e0-288e46bfb51a" />
+
 2. All Issues – `docs/screenshots/issues.png`
 3. Create Issue – `docs/screenshots/create-issue.png`
 4. Issue Details and Comments – `docs/screenshots/issue-details.png`
