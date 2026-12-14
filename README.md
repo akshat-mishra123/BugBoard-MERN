@@ -1,66 +1,118 @@
-# BugBoard – Bug & Issue Tracking System
+# BugBoard – MERN Bug & Issue Tracking System
 
-A full-stack MERN application designed to help teams create, track, manage, and resolve software bugs and project issues.
+BugBoard is a full-stack bug and issue tracking application built using the MERN stack. It helps users create, manage, track, update, and resolve software issues through a simple and responsive dashboard.
 
-BugBoard provides a centralized dashboard where users can monitor issue statistics, filter issues, update their status and priority, assign issues, and collaborate through comments.
+The application provides issue management, priority and status tracking, search and filtering, comments, and dashboard statistics.
 
-## Features
+## 1. Features and Functionality
 
 ### Dashboard
-- Overview of total issues.
-- Track Open, In Progress, Resolved, and Critical issues.
-- Visual issue progress overview.
-- Display recently updated issues.
-- Quick access to create new issues.
+- Displays total issues.
+- Shows Open, In Progress, and Resolved issue counts.
+- Displays critical issue statistics.
+- Shows recently created issues.
+- Provides a visual overview of issue priorities and progress.
 
 ### Issue Management
-- Create new issues with title and description.
-- Set priority: Low, Medium, High, or Critical.
-- Set issue status.
-- Assign issues to team members.
-- Categorize issues.
-- View detailed issue information.
-- Edit and delete existing issues.
+- Create new issues with title, description, priority, status, category, and assignee.
+- View all reported issues.
+- View individual issue details.
+- Update issue information.
+- Delete issues.
 
 ### Search and Filtering
-- Search issues by keyword.
+- Search issues by title and description.
 - Filter issues by status.
 - Filter issues by priority.
-- Combine filters to find specific issues.
+- Combine search and filters to find specific issues.
 
 ### Comments
 - Add comments to individual issues.
-- View previous comments.
-- Display comment authors and timestamps.
+- View the comment history of an issue.
+- Automatically remove associated comments when an issue is deleted.
 
-### Additional Features
-- Form validation.
-- API error handling and user feedback.
-- Loading indicators.
-- Responsive interface for desktop and mobile.
+### Validation and Error Handling
+- Validate required fields.
+- Validate issue status and priority.
+- Handle invalid issue IDs.
+- Display success and error messages.
+- Provide loading feedback during operations.
+- Handle missing issues and invalid API requests.
 
-## Technology Stack
+### Responsive Interface
+- Responsive dashboard and issue pages.
+- Mobile-friendly navigation sidebar.
+- Responsive forms and tables.
+- Layout adapts to different screen sizes.
 
-**Frontend**
-- React.js
-- Vite
-- Tailwind CSS
-- React Router DOM
-- Axios
-- Lucide React
+## 2. Technologies Used
 
-**Backend**
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend user interface |
+| Vite | Frontend development and build tool |
+| Tailwind CSS | Styling and responsive design |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB Atlas | Cloud database |
+| Mongoose | MongoDB object modelling |
+| Axios | Frontend API communication |
+| React Router DOM | Client-side routing |
+| Lucide React | Icons |
+| Git and GitHub | Version control and source code hosting |
+| Code0 | AI-assisted development support |
 
-**Development Tools**
-- Git and GitHub
-- VS Code
-- Code0
+## 3. Application Architecture
 
-## Project Structure
+BugBoard follows a client-server architecture.
+
+The React frontend communicates with the Express backend through REST API endpoints. The backend processes requests, validates input, interacts with MongoDB through Mongoose models, and returns JSON responses.
+
+### Architecture Overview
+
+```text
+                 USER
+                   |
+                   v
+          REACT FRONTEND
+          (Vite + Tailwind)
+                   |
+                   v
+             AXIOS API
+                   |
+                   v
+          EXPRESS REST API
+                   |
+          -----------------
+          |       |       |
+          v       v       v
+       Routes  Controllers
+                   |
+                   v
+             MONGOOSE
+                   |
+                   v
+              MONGODB
+              (Atlas)
+```
+
+### Backend Structure
+
+- **Config:** Database connection configuration.
+- **Models:** Bug and Comment database schemas.
+- **Controllers:** Business logic, validation, and API operations.
+- **Routes:** REST API endpoint definitions.
+- **server.js:** Express application setup and server startup.
+
+### Frontend Structure
+
+- **Components:** Reusable interface components such as Navbar, Sidebar, and StatCard.
+- **Pages:** Dashboard, Issues, Create Issue, and Issue Details.
+- **Services:** Axios-based API communication.
+- **App.jsx:** Application routing and layout.
+- **main.jsx:** React application entry point.
+
+## 4. Project Structure
 
 ```text
 BugBoard/
@@ -68,8 +120,8 @@ BugBoard/
 ├── client/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── Sidebar.jsx
 │   │   │   ├── Navbar.jsx
+│   │   │   ├── Sidebar.jsx
 │   │   │   └── StatCard.jsx
 │   │   │
 │   │   ├── pages/
@@ -103,7 +155,6 @@ BugBoard/
 │   │   ├── bugRoutes.js
 │   │   └── commentRoutes.js
 │   │
-│   ├── .env
 │   ├── server.js
 │   └── package.json
 │
@@ -111,111 +162,155 @@ BugBoard/
 └── README.md
 ```
 
-## Installation and Setup
+## 5. Setup and Installation
 
 ### Prerequisites
+
+Install the following before running the project:
+
 - Node.js and npm
 - MongoDB Atlas account or a MongoDB instance
 - Git
 
-### 1. Clone the repository
+### Step 1: Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd BugBoard
+git clone https://github.com/YOUR_USERNAME/bugboard-mern.git
+cd bugboard-mern
 ```
 
-### 2. Set up the backend
+Replace `YOUR_USERNAME` with your GitHub username.
+
+### Step 2: Install backend dependencies
 
 ```bash
 cd server
 npm install
 ```
 
-Create a `.env` file inside the server folder:
+### Step 3: Configure environment variables
+
+Create a `.env` file inside the `server` directory.
 
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 ```
 
-Start the backend:
+Replace the MongoDB URI with your own connection string.
+
+**Important:** Never commit your `.env` file or expose database credentials publicly.
+
+### Step 4: Install frontend dependencies
+
+Open another terminal from the project root:
 
 ```bash
+cd client
+npm install
+```
+
+## 6. Running the Application
+
+The frontend and backend must run simultaneously in separate terminals.
+
+### Start the backend
+
+```bash
+cd server
 npm run dev
 ```
 
-The backend will run at:
+The backend runs at:
 
 `http://localhost:5000`
 
-### 3. Set up the frontend
-
-Open another terminal:
+### Start the frontend
 
 ```bash
-cd BugBoard/client
-npm install
+cd client
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+Open the local URL displayed by Vite, usually:
 
-## API Endpoints
+`http://localhost:5173`
+
+The application should now be available in your browser.
+
+## 7. API Endpoints
 
 Base URL: `http://localhost:5000/api`
-
-### Bug APIs
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/bugs` | Get all issues |
-| GET | `/bugs?search=login` | Search issues |
-| GET | `/bugs?status=Open` | Filter by status |
-| GET | `/bugs?priority=High` | Filter by priority |
-| GET | `/bugs/stats` | Get issue statistics |
-| GET | `/bugs/:id` | Get issue by ID |
 | POST | `/bugs` | Create an issue |
+| GET | `/bugs/stats` | Get dashboard statistics |
+| GET | `/bugs/:id` | Get issue details |
 | PUT | `/bugs/:id` | Update an issue |
 | DELETE | `/bugs/:id` | Delete an issue |
-
-### Comment APIs
-
-| Method | Endpoint | Description |
-|---|---|---|
 | GET | `/bugs/:id/comments` | Get issue comments |
 | POST | `/bugs/:id/comments` | Add a comment |
 
-## Database Models
+## 8. Screenshots and Demonstration
 
-### Bug
+Add screenshots of the following application pages:
 
-Stores issue information:
-- Title
-- Description
-- Priority
-- Status
-- Category
-- Assignee
-- Created and updated timestamps
+1. Dashboard – `docs/screenshots/dashboard.png`
+2. All Issues – `docs/screenshots/issues.png`
+3. Create Issue – `docs/screenshots/create-issue.png`
+4. Issue Details and Comments – `docs/screenshots/issue-details.png`
+5. Mobile Responsive View – `docs/screenshots/mobile-view.png`
 
-### Comment
+Once the screenshots are added, display them here using Markdown:
 
-Stores discussion information:
-- Bug ID
-- Author
-- Message
-- Created and updated timestamps
 
-Each comment is associated with a bug through its MongoDB ObjectId.
 
-## Testing
 
-The following functionality has been manually tested during development:
+## 9. AI Development Experience – Code0
 
-- Backend API endpoints.
+Code0 was included in the development workflow as an AI-assisted development tool.
+
+The goal of using AI assistance was to improve development efficiency, understand implementation approaches, identify potential issues, and review code quality.
+
+AI-generated suggestions were intended to be reviewed and independently verified before being accepted into the project.
+
+### Specific Code0 Development Activities
+
+Complete this section using actual Code0 interactions from your development process.
+
+| No. | Development Task | Code0 Assistance | Independent Verification and Outcome |
+|---|---|---|---|
+| 1 | Backend validation and error handling | To be documented after actual use | To be documented |
+| 2 | Frontend form validation and feedback | To be documented after actual use | To be documented |
+| 3 | API integration and error handling | To be documented after actual use | To be documented |
+| 4 | Search and filtering improvements | To be documented after actual use | To be documented |
+| 5 | Responsive UI or code review | To be documented after actual use | To be documented |
+
+The activities above are suggested areas to document, not claims that Code0 has already performed these tasks.
+
+### My Learning and Experience
+
+The development of BugBoard helped me understand how the frontend, backend, REST APIs, and database work together in a full-stack application.
+
+It also provided practical experience with:
+
+- Structuring a MERN application.
+- Designing REST APIs.
+- Connecting React components with backend services.
+- Managing application state and user interactions.
+- Validating user input.
+- Debugging and testing application functionality.
+- Using Git and GitHub for version control.
+
+## 10. Testing
+
+The following functionality was manually tested during development:
+
+- Backend API operations.
 - MongoDB issue creation and retrieval.
-- Issue updates and deletion.
+- Issue updating and deletion.
 - Dashboard statistics.
 - Search and filtering.
 - Form validation.
@@ -223,23 +318,17 @@ The following functionality has been manually tested during development:
 - Frontend and backend integration.
 - Responsive layouts.
 
-## Environment Variables and Security
-
-- MongoDB credentials are stored in the backend `.env` file.
-- Environment files and `node_modules` are excluded through `.gitignore`.
-- Do not commit database credentials or other secrets to GitHub.
-
-## Future Improvements
+## 11. Future Improvements
 
 - User authentication and role-based access.
-- Team management.
+- Assignment notifications.
 - File attachments for issues.
-- Email notifications.
 - Advanced reporting and analytics.
 - Pagination for large issue lists.
+- Deployment with a live database.
 
-## Author
+## 12. Author
 
-Developed as a full-stack MERN project.
+**Developed as a MERN Stack Software Development Assessment Project.**
 
-**Project:** BugBoard – Bug & Issue Tracking System
+GitHub: https://github.com/YOUR_USERNAME/bugboard-mern
