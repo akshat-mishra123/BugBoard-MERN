@@ -331,4 +331,4 @@ The following functionality was manually tested during development:
 
 **Developed as a MERN Stack Software Development Assessment Project.**
 
-GitHub: https://github.com/YOUR_USERNAME/bugboard-mern
+GitHub: https://github.com/akshay-mishra123/bugboard-mern
